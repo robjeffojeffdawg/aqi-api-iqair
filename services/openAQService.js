@@ -168,6 +168,7 @@ async function getNearbySensors(lat, lon, radiusKm = 25) {
                 country:       loc.country?.name || '',
                 distance:      d,
                 source:        'OpenAQ',
+                provider:      loc.provider?.name || '',
                 aqi:           { us: aqi ?? 0, cn: Math.round((aqi ?? 0) * 0.9) },
                 mainPollutant: pm25 !== null ? 'p2' : 'p1',
                 category:      cat,
