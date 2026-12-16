@@ -1,0 +1,47 @@
+diff --git a/index.html b/index.html
+index 78330fa..d85c20c 100644
+--- a/index.html
++++ b/index.html
+@@ -280,7 +280,7 @@
+   <div class="pricing-hero">
+     <div class="eyebrow">API Access</div>
+     <h1>Real-time air quality data,<br>ready to build with</h1>
+-    <p>Powered by IQAir, PurpleAir, and OpenAQ — one simple endpoint, global coverage.</p>
++    <p>Data from IQAir, data from PurpleAir, and data from OpenAQ and its source providers.</p>
+   </div>
+ 
+   <div class="pricing-card-wrap">
+@@ -303,11 +303,7 @@
+         <li><span class="tick">✓</span> Email support</li>
+       </ul>
+ 
+-      <!-- ↓ REPLACE href WITH YOUR REAL STRIPE PAYMENT LINK -->
+-      <a class="checkout-btn" href="https://buy.stripe.com/4gM3cucigaMA7LM7qa3sI0h" target="_blank">
+-        Get API Access — $19/month
+-      </a>
+-      <p class="checkout-note">Secure checkout via Stripe &nbsp;·&nbsp; No hidden fees</p>
++      <p class="checkout-note">Paid API access is paused while data permissions are confirmed.</p>
+     </div>
+   </div>
+ 
+@@ -493,7 +489,7 @@ function renderStations(stations) {
+   stations.forEach(s => {
+     const aqi = Math.round(s.aqi?.us || 0);
+     const cat = getCat(aqi);
+-    html += `<div class="station-card"><div class="station-name">${s.name}</div><span class="station-source">${s.source || 'IQAir'}</span>${s.distance ? `<div style="margin: 12px 0; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted);">${s.distance.toFixed(1)} km away</div>` : ''}<div class="aqi-number" style="color: ${cat.color};">${aqi}</div><div class="aqi-badge" style="background: ${cat.color}; color: white;">${cat.label}</div></div>`;
++    html += `<div class="station-card"><div class="station-name">${s.name}</div><span class="station-source">Data from ${s.source || 'IQAir'}${s.provider ? ' · ' + s.provider : ''}</span>${s.distance ? `<div style="margin: 12px 0; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted);">${s.distance.toFixed(1)} km away</div>` : ''}<div class="aqi-number" style="color: ${cat.color};">${aqi}</div><div class="aqi-badge" style="background: ${cat.color}; color: white;">${cat.label}</div></div>`;
+   });
+   html += '</div>';
+   document.getElementById('liveContent').innerHTML = html;
+diff --git a/services/openAQService.js b/services/openAQService.js
+index f9d5696..d89b1b5 100644
+--- a/services/openAQService.js
++++ b/services/openAQService.js
+@@ -168,6 +168,7 @@ async function getNearbySensors(lat, lon, radiusKm = 25) {
+                 country:       loc.country?.name || '',
+                 distance:      d,
+                 source:        'OpenAQ',
++                provider:      loc.provider?.name || '',
+                 aqi:           { us: aqi ?? 0, cn: Math.round((aqi ?? 0) * 0.9) },
+                 mainPollutant: pm25 !== null ? 'p2' : 'p1',
+                 category:      cat,
