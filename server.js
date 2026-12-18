@@ -16,6 +16,7 @@ const ApiKey = require('./models/ApiKey');
 const HistoricalReading = require('./models/HistoricalReading');
 const { startScheduler } = require('./services/scheduler');
 const { ingestRouter, adminRouter } = require('./routes/sensors');
+const { requireAdmin, requireAdminAction, escapeHtml } = require('./middleware/adminAuth');
 
 const app = express();
 
@@ -313,7 +314,7 @@ app.post('/contact/request-access', async (req, res) => {
 // ADMIN ENDPOINTS
 // ═══════════════════════════════════════════════════════════
 
-app.get('/admin/requests', async (req, res) => {
+app.get('/admin/requests', requireAdmin, async (req, res) => {
   try {
     const requests = await AccessRequest.find().sort({ submittedAt: -1 });
 
@@ -353,12 +354,12 @@ app.get('/admin/requests', async (req, res) => {
       <tbody>
         ${requests.map(req => `
         <tr>
-          <td><strong>${req.name}</strong></td>
-          <td>${req.email}</td>
-          <td>${req.useCase.substring(0, 50)}...</td>
-          <td><span class="status ${req.status}">${req.status}</span></td>
+          <td><strong>${escapeHtml(req.name)}</strong></td>
+          <td>${escapeHtml(req.email)}</td>
+          <td>${escapeHtml(req.useCase.substring(0, 50))}...</td>
+          <td><span class="status ${escapeHtml(req.status)}">${escapeHtml(req.status)}</span></td>
           <td>${new Date(req.submittedAt).toLocaleDateString()}</td>
-          <td>${req.status === 'pending' ? `<button class="btn btn-approve" onclick="approve('${req._id}')">Approve</button>` : '<span>Approved</span>'}</td>
+          <td>${req.status === 'pending' ? `<button class="btn btn-approve" onclick="approve('${escapeHtml(String(req._id))}')">Approve</button>` : '<span>Approved</span>'}</td>
         </tr>
         `).join('')}
       </tbody>
@@ -368,7 +369,7 @@ app.get('/admin/requests', async (req, res) => {
   <script>
     function approve(id) {
       if (confirm('Approve this request and generate API key?')) {
-        fetch(\`/admin/requests/\${id}/approve\`, { method: 'POST' })
+        fetch(\`/admin/requests/\${id}/approve\`, { method: 'POST', headers: { 'X-Admin-Action': '1' } })
           .then(r => r.json())
           .then(d => {
             if (d.success) {
@@ -393,7 +394,7 @@ app.get('/admin/requests', async (req, res) => {
   }
 });
 
-app.post('/admin/requests/:id/approve', async (req, res) => {
+app.post('/admin/requests/:id/approve', requireAdmin, requireAdminAction, async (req, res) => {
   try {
     const request = await AccessRequest.findById(req.params.id);
     if (!request) return res.status(404).json({ error: 'Request not found' });
