@@ -15,6 +15,7 @@ const AccessRequest = require('./models/AccessRequest');
 const ApiKey = require('./models/ApiKey');
 const HistoricalReading = require('./models/HistoricalReading');
 const { startScheduler } = require('./services/scheduler');
+const { ingestRouter, adminRouter } = require('./routes/sensors');
 
 const app = express();
 
@@ -409,6 +410,8 @@ app.post('/admin/requests/:id/approve', async (req, res) => {
     console.error('Error approving request:', error);
     res.status(500).json({ error: error.message });
   }
+  app.use('/sensors', ingestRouter);
+app.use('/api/sensor', adminRouter);
 });
 
 // ═══════════════════════════════════════════════════════════
