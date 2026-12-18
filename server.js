@@ -22,6 +22,8 @@ const app = express();
 app.use(cors());
 app.use(helmet());
 app.use(morgan('combined'));
+app.use('/sensors', ingestRouter);
+app.use('/api/sensor', adminRouter);
 app.use(express.json());
 app.set('trust proxy', 1);
 
@@ -410,8 +412,6 @@ app.post('/admin/requests/:id/approve', async (req, res) => {
     console.error('Error approving request:', error);
     res.status(500).json({ error: error.message });
   }
-  app.use('/sensors', ingestRouter);
-app.use('/api/sensor', adminRouter);
 });
 
 // ═══════════════════════════════════════════════════════════
