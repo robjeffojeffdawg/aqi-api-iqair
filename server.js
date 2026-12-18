@@ -313,8 +313,8 @@ app.post('/contact/request-access', async (req, res) => {
 // ═══════════════════════════════════════════════════════════
 // ADMIN ENDPOINTS
 // ═══════════════════════════════════════════════════════════
+app.get('/admin/requests', requireAdmin, (req, res, next) => { res.set('Content-Security-Policy', "default-src 'self'; script-src 'unsafe-inline'; script-src-attr 'unsafe-inline'; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"); next(); }, async(req, res) => {
 
-app.get('/admin/requests', requireAdmin, async (req, res) => {
   try {
     const requests = await AccessRequest.find().sort({ submittedAt: -1 });
 
