@@ -123,6 +123,9 @@ async function getNearbySensors(lat, lon, radiusKm = 25) {
 
     const stations = [];
 
+    const licenseMap = await getLicenseMap();
+
+
     for (const { loc, d } of candidates) {
         if (stations.length >= MAX_STATIONS) break;
         try {
@@ -169,6 +172,8 @@ async function getNearbySensors(lat, lon, radiusKm = 25) {
                 distance:      d,
                 source:        'OpenAQ',
                 provider:      loc.provider?.name || '',
+
+                ...licenseInfo(loc, licenseMap),
                 aqi:           { us: aqi ?? 0, cn: Math.round((aqi ?? 0) * 0.9) },
                 mainPollutant: pm25 !== null ? 'p2' : 'p1',
                 category:      cat,
@@ -194,6 +199,32 @@ async function getNearbySensors(lat, lon, radiusKm = 25) {
     cache.set(cacheKey, stations, stations.length ? 600 : 300);
     console.log(`✅ OpenAQ returned ${stations.length} stations`);
     return stations;
+}
+
+// Licence info per station. The licence list is fetched once and cached for a day.
+async function getLicenseMap() {
+    let map = cache.get('openaq:licenses');
+    if (map) return map;
+    map = {};
+    try {
+        const data = await openAQFetch(`${OPENAQ_BASE}/licenses?limit=100`);
+        for (const l of (data.results || [])) map[l.id] = l;
+        cache.set('openaq:licenses', map, 86400);
+    } catch (err) {
+        console.warn('⚠️  OpenAQ: could not load licences:', err.message);
+    }
+    return map;
+}
+
+// commercialUseAllowed is true or false, or null when a station lists no licence or we cannot resolve it.
+function licenseInfo(loc, licenseMap) {
+    const ids = (loc.licenses || []).map(l => l && l.id).filter(v => v != null);
+    const found = ids.map(id => licenseMap[id]).filter(Boolean);
+    if (!ids.length || found.length !== ids.length) return { license: '', commercialUseAllowed: null };
+    return {
+        license: found.map(l => l.name).join(', '),
+        commercialUseAllowed: found.every(l => l.commercialUseAllowed === true)
+    };
 }
 
 function isAvailable() { return !!API_KEY; }
