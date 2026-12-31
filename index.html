@@ -20,7 +20,15 @@
     .nav-tab { padding: 6px 16px; font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; color: var(--muted); background: none; border: none; border-radius: 6px; cursor: pointer; transition: all 0.15s; }
     .nav-tab:hover { color: var(--text); background: var(--border); }
     .nav-tab.active { color: var(--accent); background: rgba(59, 130, 246, 0.1); }
-    .nav-api { font-family: 'DM Mono', monospace; font-size: 12px; color: #06b6d4; text-decoration: none; padding: 5px 12px; border: 1px solid #06b6d4; border-radius: 5px; }
+    .nav-brand { white-space: nowrap; }
+    .nav-tab { white-space: nowrap; }
+    @media (max-width: 560px) {
+      nav { padding: 0 12px; }
+      .nav-tab { padding: 6px 10px; font-size: 12px; }
+    }
+    @media (max-width: 420px) {
+      .brand-text { display: none; }
+    }
     .page { display: none; padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
     .page.active { display: block; }
     .controls-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
@@ -139,15 +147,13 @@
 <body>
 
 <nav>
-  <a class="nav-brand" href="#"><div class="live-dot"></div>🌍 Jeffo's AQI</a>
+  <a class="nav-brand" href="#"><div class="live-dot"></div>🌍<span class="brand-text"> Jeffo's AQI</span></a>
   <div class="nav-tabs">
     <button class="nav-tab active" onclick="showPage('live', this)">Live</button>
     <button class="nav-tab" onclick="showPage('insights', this)">Insights</button>
-    <button class="nav-tab" onclick="showPage('pricing', this)">API Access</button>
+    <button class="nav-tab" onclick="showPage('api', this)">API</button>
     <button class="nav-tab" onclick="showPage('contact', this)">Contact</button>
   </div>
-<a class="nav-api" href="api.html">API ↗</a>
-  <button onclick="openAccessModal()" style="font-family:'Syne',sans-serif; font-size:12px; font-weight:600; color:#fff; background:#3b82f6; border:none; padding:6px 14px; border-radius:5px; cursor:pointer; margin-left:8px;">Request API Access</button>
 </nav>
 
 <!-- LIVE PAGE -->
@@ -275,51 +281,47 @@
   </div>
 </div>
 
-<!-- PRICING PAGE -->
-<div class="page" id="page-pricing">
+<!-- API PAGE -->
+<div class="page" id="page-api">
   <div class="pricing-hero">
-    <div class="eyebrow">API Access</div>
+    <div class="eyebrow">API</div>
     <h1>Real-time air quality data,<br>ready to build with</h1>
-    <p>Data from IQAir, data from PurpleAir, and data from OpenAQ and its source providers.</p>
+    <p>Data from IQAir, PurpleAir, and OpenAQ and its source providers, through one simple REST API.</p>
   </div>
 
   <div class="pricing-card-wrap">
     <div class="pricing-card">
-      <div class="plan-label">Monthly Plan</div>
+      <div class="plan-label">Early Access</div>
       <div class="plan-name">AQI Monitor API</div>
-      <div class="price-row">
-        <span class="price-currency">$</span>
-        <span class="price-amount">19</span>
-      </div>
-      <div class="price-period">per month · cancel anytime</div>
+      <div class="price-period">Request access and I'll review it by hand. Paid plans are paused while data permissions are confirmed.</div>
 
       <ul class="feature-list">
         <li><span class="tick">✓</span> Nearby stations by GPS coordinates</li>
         <li><span class="tick">✓</span> City, state &amp; country lookups</li>
         <li><span class="tick">✓</span> Real-time US AQI + pollutant data</li>
-        <li><span class="tick">✓</span> Weather data (temp, humidity, wind)</li>
+        <li><span class="tick">✓</span> Recorded history near 200+ tracked places (kept 90 days)</li>
         <li><span class="tick">✓</span> Thailand province &amp; district coverage</li>
         <li><span class="tick">✓</span> JSON responses, simple REST endpoints</li>
-        <li><span class="tick">✓</span> Email support</li>
       </ul>
 
-      <p class="checkout-note">Paid API access is paused while data permissions are confirmed.</p>
+      <button class="checkout-btn" onclick="openAccessModal()">Request API Access</button>
+      <p class="checkout-note"><a href="api.html" style="color:var(--accent);text-decoration:none;">Read the API docs →</a></p>
     </div>
   </div>
 
   <div class="pricing-faq">
     <h2>Common questions</h2>
     <div class="faq-item">
-      <div class="faq-q">How do I get my API key after paying?</div>
-      <div class="faq-a">You'll receive an email with your API key and documentation link within a few hours of your payment being confirmed.</div>
+      <div class="faq-q">Does it cost anything?</div>
+      <div class="faq-a">Not at the moment. Paid plans are paused while permissions from the data providers are confirmed. Anyone who requests access will be emailed before anything changes.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">What's the base URL for the API?</div>
-      <div class="faq-a">All endpoints are at <span style="font-family: 'DM Mono', monospace; color: #06b6d4;">api.aqi.jeff-o-blogs.com</span> — full docs are included with your key.</div>
+      <div class="faq-a">All endpoints are at <span style="font-family: 'DM Mono', monospace; color: #06b6d4;">api.aqi.jeff-o-blogs.com</span>. See the <a href="api.html" style="color:var(--accent);text-decoration:none;">API docs</a> for examples.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Need a custom plan or higher limits?</div>
-      <div class="faq-a">Get in touch via the Contact tab and we can discuss what you need.</div>
+      <div class="faq-q">Need higher limits or a custom setup?</div>
+      <div class="faq-a">Describe what you need when you request access, or get in touch via the Contact tab.</div>
     </div>
   </div>
 </div>
@@ -528,14 +530,6 @@ function updateInsights() {
 let currentTrendHours = 24;
 
 function setTrendPeriod(hours, btn) {
-  currentTrendHours = hours;
-  document.querySelectorAll('#trendBtn24h, #trendBtn7d').forEach(b => b.classList.remove('btn-primary'));
-  btn.classList.add('btn-primary');
-  document.getElementById('trendTitle').textContent = hours === 24 ? '24-Hour Trend' : '7-Day Trend';
-  loadTrendChart();
-}
-
-async function loadTrendChart() {
   currentTrendHours = hours;
   document.querySelectorAll('#trendBtn24h, #trendBtn7d').forEach(b => b.classList.remove('btn-primary'));
   btn.classList.add('btn-primary');
