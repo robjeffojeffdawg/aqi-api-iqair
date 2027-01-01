@@ -293,7 +293,7 @@
     <div class="pricing-card">
       <div class="plan-label">Early Access</div>
       <div class="plan-name">AQI Monitor API</div>
-      <div class="price-period">Request access and I'll review it by hand. Paid plans are paused while data permissions are confirmed.</div>
+      <div class="notice" style="margin:0 0 24px;"><span style="font-size:15px;">⏸</span><div><strong>Access is on hold</strong>I'm waiting for confirmation from the data sources (IQAir, PurpleAir and OpenAQ) before opening the API up. You can still request access now, and I'll email you when it opens.</div></div>
 
       <ul class="feature-list">
         <li><span class="tick">✓</span> Nearby stations by GPS coordinates</li>
@@ -313,7 +313,7 @@
     <h2>Common questions</h2>
     <div class="faq-item">
       <div class="faq-q">Does it cost anything?</div>
-      <div class="faq-a">Not at the moment. Paid plans are paused while permissions from the data providers are confirmed. Anyone who requests access will be emailed before anything changes.</div>
+      <div class="faq-a">Not at the moment, and nothing is being sold. Access is on hold while I wait for permission from the data sources. Every request is saved, and I'll email you before anything changes.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">What's the base URL for the API?</div>
@@ -769,7 +769,7 @@ function showFriendlyError(title, desc, btn1Text, btn1Action, btn2Text, btn2Acti
 <div id="accessModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1000; align-items:center; justify-content:center;">
   <div style="background:#0d1526; border:1px solid #1a2a42; border-radius:12px; padding:32px; max-width:440px; width:90%;">
     <h2 style="font-size:18px; margin-bottom:6px; color:#e2e8f0;">Request API Access</h2>
-    <p style="color:#64748b; font-size:13px; margin-bottom:20px;">Tell us a bit about your use case and we'll get back to you.</p>
+    <p style="color:#64748b; font-size:13px; margin-bottom:20px;">Tell me a bit about your use case. Access is on hold while I wait for data-source permissions, so your request is saved and I'll email you when it opens.</p>
 
     <label for="accessName" style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:#64748b; margin-bottom:6px;">Name</label>
     <input id="accessName" type="text" placeholder="Your name" style="width:100%; padding:10px 14px; margin-bottom:14px; background:#080e1a; border:1px solid #1a2a42; border-radius:7px; color:#e2e8f0; font-family:inherit; font-size:13px;">
@@ -830,8 +830,8 @@ function showFriendlyError(title, desc, btn1Text, btn1Action, btn2Text, btn2Acti
 
       statusDiv.style.background = 'rgba(34,197,94,0.1)';
       statusDiv.style.color = '#86efac';
-      statusDiv.textContent = 'Request submitted! We\'ll be in touch.';
-      setTimeout(closeAccessModal, 2500);
+      statusDiv.textContent = 'Request saved. Access is on hold until the data sources confirm permission, and I\'ll email you when it opens.';
+      setTimeout(closeAccessModal, 7000);
     } catch (e) {
       statusDiv.style.background = 'rgba(239,68,68,0.1)';
       statusDiv.style.color = '#fca5a5';
