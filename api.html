@@ -591,13 +591,13 @@
         <h1>Air Quality Data<br>for Developers</h1>
         <p class="hero-sub">
             Live AQI, PM2.5 and recorded history for cities worldwide.
-            Simple REST API. JSON responses. Currently free to use while in early access.
+            Simple REST API. JSON responses. Access is on hold while I wait for the data sources to confirm permission, but you can request access now.
         </p>
         <div class="hero-stats">
             <div class="hero-stat"><span class="hero-stat-num">200+</span><span class="hero-stat-label">Places recorded</span></div>
             <div class="hero-stat"><span class="hero-stat-num">3</span><span class="hero-stat-label">Data sources</span></div>
             <div class="hero-stat"><span class="hero-stat-num">90d</span><span class="hero-stat-label">History kept</span></div>
-            <div class="hero-stat"><span class="hero-stat-num">Free</span><span class="hero-stat-label">Early access</span></div>
+            <div class="hero-stat"><span class="hero-stat-num">Waitlist</span><span class="hero-stat-label">Requests open</span></div>
         </div>
     </div>
 
@@ -616,7 +616,7 @@
                     <span class="example-method">GET</span>
                 </div>
                 <div class="example-body">
-                    <p class="example-desc">Fetch current air quality for a city. No key is needed right now.</p>
+                    <p class="example-desc">Fetch current air quality for a city.</p>
                     <div class="code-block"><span class="code-comment"># Request</span>
 curl "<span class="code-url">https://api.aqi.jeff-o-blogs.com/api/aqi/city</span>?city=<span class="code-str">Bangkok</span>&amp;country=<span class="code-str">Thailand</span>"</div>
                     <div class="code-block"><span class="code-comment">// Response (abridged)</span>
@@ -778,7 +778,7 @@ console.log(<span class="code-str">`AQI: ${</span>data.aqi.us<span class="code-s
             <div class="signup-left">
                 <div class="section-label" style="text-align:left; margin-bottom:12px;">Early Access</div>
                 <h2>Request<br>API access</h2>
-                <p>The API is open while it is in early access. Tell us how you plan to use it and we will get in touch about access and any future key.</p>
+                <p>Access is on hold while I wait for the data sources (IQAir, PurpleAir and OpenAQ) to confirm permission. Tell me how you plan to use the API and I'll email you when it opens.</p>
                 <ul class="signup-perks">
                     <li><span>🔒</span><span>No credit card</span></li>
                     <li><span>📧</span><span>We reply by email</span></li>
@@ -814,7 +814,7 @@ console.log(<span class="code-str">`AQI: ${</span>data.aqi.us<span class="code-s
                 <div class="success-msg" id="successMsg">
                     <span class="icon">✅</span>
                     <h3>Request received!</h3>
-                    <p>Thanks for your interest. We will review your request and email <strong id="confirmEmail"></strong>.</p>
+                    <p>Thanks for your interest. Access is on hold until the data sources confirm permission. I'll email <strong id="confirmEmail"></strong> when it opens.</p>
                 </div>
             </div>
         </div>
@@ -842,7 +842,7 @@ console.log(<span class="code-str">`AQI: ${</span>data.aqi.us<span class="code-s
             </div>
             <div class="faq-card">
                 <div class="faq-q">Do I need an API key?</div>
-                <div class="faq-a">Not at the moment. The API is in early access and open to use. Please be reasonable with request volume: upstream data providers limit how often we can refresh.</div>
+                <div class="faq-a">There is no key system yet. Access is on hold while I wait for permission from the data sources, so treat the endpoints as a preview: they may change or be switched off without notice. Please be reasonable with request volume, because upstream data providers limit how often we can refresh.</div>
             </div>
             <div class="faq-card">
                 <div class="faq-q">What happens if I send too many requests?</div>
@@ -850,7 +850,7 @@ console.log(<span class="code-str">`AQI: ${</span>data.aqi.us<span class="code-s
             </div>
             <div class="faq-card">
                 <div class="faq-q">Will there be paid plans or higher limits?</div>
-                <div class="faq-a">Possibly in future. If you need higher volume, custom places or research access, describe it in the form above.</div>
+                <div class="faq-a">Not right now. Paid plans are paused while data-source permissions are confirmed. If you need higher volume, custom places or research access, describe it in the form above.</div>
             </div>
         </div>
     </div>
